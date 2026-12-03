@@ -62,18 +62,20 @@ Events are accumulated in one JSON file named after the fixed `location_id`:
 SFTP_BASE_DIR/199.json
 ```
 
-The events are stored as an array and upserted by each event's `reference` (legacy object-shaped files are converted to an array when read):
+The events are stored as an array and upserted by each event's `reference` (legacy object-shaped files are converted to an array when read). When an event is saved, its URL is generated from its lowercase reference. Existing events get the new URL when they are saved again:
 
 ```json
 [
   {
     "reference": "WID000",
+    "url": "https://www.gasthofzumwidder.ch/json-calendar-event/wid000",
     "location_id": "199",
     "image": "https://example.com/kalender/poster.jpg",
     "attachments": ["https://example.com/video"]
   },
   {
     "reference": "WID001",
+    "url": "https://www.gasthofzumwidder.ch/json-calendar-event/wid001",
     "location_id": "199"
   }
 ]
