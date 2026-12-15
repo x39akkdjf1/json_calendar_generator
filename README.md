@@ -83,6 +83,19 @@ The events are stored as an array and upserted by each event's `reference` (lega
 
 When uploading, the server downloads the existing `199.json` over SFTP, adds the event to the array or replaces the one with the current reference, uploads the updated JSON, and then uploads the images to `SFTP_BASE_DIR`.
 
+Image crop positions are stored separately in `199-image-positions.json`; the generator never adds position fields to `199.json`. Set the horizontal and vertical crop sliders while creating or editing an event. The companion file is keyed by event reference and only contains non-centered positions:
+
+```json
+{
+  "WID000": {
+    "x": 58,
+    "y": 32
+  }
+}
+```
+
+Coordinates are percentages from 0 to 100 and are used as CSS `object-position` values in the WordPress featured next-event view. Missing references use the centered crop. Returning both sliders to 50% removes that event from the companion file; deleting an event also removes its position.
+
 ## Export behavior
 
 Browser downloads use `199.json` inside a ZIP named after the event title. FTP/SFTP uploads are the authoritative way to update the shared aggregate JSON file.
